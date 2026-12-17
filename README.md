@@ -1,56 +1,63 @@
-# Quantum Computing Projects
+# Quantum Computing Projects — Quantum Error Correction (QEC)
 
-This repository contains my personal and academic projects as a 4th-year Physics student at the University of Alicante. My work currently focuses on learning and implementing Quantum Error Correction (QEC) foundations, which serves as the core of my Undergraduate Thesis (TFG).
+This repository contains the quantum error correction (QEC) notebooks developed during my **B.Sc. in Physics** at the **Universidad de Alicante (UA)**, including the implementation and experimental benchmarking from my **B.Sc. Thesis** (*"Introducción a la Corrección Cuántica de Errores"*, **9.1/10 — Sobresaliente**, advised by Prof. Joaquín Fernández Rossier, June 2026).
 
-## Project Overview
-
-These projects are part of my journey into the practical aspects of Fault-Tolerant Quantum Computing. I use Qiskit to bridge the gap between theoretical quantum mechanics and actual circuit implementation.
-
-### Featured Notebook
-
-#### 1. 3-Qubit Repetition Codes (`3-qubit-repetition-codes.ipynb`)
-Implementation of the fundamental 3-qubit repetition codes to protect a single logical qubit against specific discrete errors.
-* **Bit-Flip Correction**: Direct implementation of state encoding, deterministic error simulation (X gate), and in-place decoding. It utilizes CNOT gates for parity checking and a Toffoli (CCX) gate to perform a majority vote and correct the targeted qubit.
-* **Phase-Flip Correction**: Extension of the bit-flip logic to protect against phase errors (Z gate). It demonstrates the principle of basis change by wrapping the noisy channel and the correction logic in Hadamard gates.
-* **Simulation**: Validated using the `qasm_simulator` from Qiskit Aer to demonstrate recovery under targeted single-qubit errors.
+All circuits are built with **Qiskit** and **Qiskit IBM Runtime**, covering ideal simulation, calibrated noisy simulation (`FakeFez`), and execution on real superconducting quantum hardware (`ibm_fez`).
 
 ---
 
-## Technical Stack and Learning Path
+## Repository Structure
 
-* **Core Framework**: Qiskit SDK (IBM Quantum).
-* **Languages & Libraries**: Python, NumPy, Matplotlib.
-* **Key Skills**: Quantum Circuit Design, Error Mitigation, Logic Gates.
-* **Ongoing Specialization**: Supplementing my university studies with the "Hands-on Quantum Error Correction" course by Google Quantum AI.
+### 1. B.Sc. Thesis — [`Quantum Error Correction/Thesis/`](./Quantum%20Error%20Correction/Thesis)
+Implementation of 3-qubit and 9-qubit QEC codes using **mid-circuit measurements and classical feed-forward correction**, evaluated via **single-qubit quantum state tomography** ($X, Y, Z$ bases, $N = 8{,}192$ shots) on the test state $|\psi\rangle = R_y(\pi/3)|0\rangle = \frac{\sqrt{3}}{2}|0\rangle + \frac{1}{2}|1\rangle$:
+
+| Notebook | Description |
+| :--- | :--- |
+| `Starting.ipynb` | Baseline state preparation and initial single-qubit tomography |
+| `bitflip-correction-code-tomography.ipynb` | 3-qubit **bit-flip** code — ideal & noisy (`FakeFez`) simulation |
+| `bit-flip-correction-code-tomography-real.ipynb` | 3-qubit **bit-flip** code — execution on real IBM Quantum hardware (`ibm_fez`) |
+| `phaseflip-correction-code-tomography.ipynb` | 3-qubit **phase-flip** code — ideal & noisy (`FakeFez`) simulation |
+| `phaseflip-correction-code-tomography-real.ipynb` | 3-qubit **phase-flip** code — execution on real IBM Quantum hardware (`ibm_fez`) |
+| `Shor-correction-code-tomography.ipynb` | 9-qubit **Shor** code (17 active qubits incl. ancillas) — ideal & noisy (`FakeFez`) simulation |
+| `Shor-correction-code-tomography-real.ipynb` | 9-qubit **Shor** code — execution on real IBM Quantum hardware (`ibm_fez`) |
+
+#### Summary of Measured Fidelities ($F = \langle\psi|\rho|\psi\rangle$)
+
+| Code | Ideal Simulation | Noisy (`FakeFez`) | Real Hardware (`ibm_fez`) |
+| :--- | :---: | :---: | :---: |
+| **3-qubit Bit-flip** | 0.993 | 0.967 | 0.905 |
+| **3-qubit Phase-flip** | ~1.00 | 0.971 | 0.921 |
+| **9-qubit Shor** | 0.992 | 0.923 | 0.567 |
+
+*(The sharp drop in Shor's code on real hardware reflects SWAP routing overhead on the heavy-hex topology, mid-circuit measurement latency, and correlated crosstalk across 17 active qubits.)*
+
+### 2. Introductory Notebook
+- [`3-qubit-repetition-codes.ipynb`](./3-qubit-repetition-codes.ipynb) — Introductory implementation of 3-qubit bit-flip and phase-flip repetition codes with deterministic $X/Z$ error injection, CNOT parity decoding, and Toffoli (CCX) correction.
+
+---
+
+## Tech Stack
+
+- **Frameworks:** Qiskit, Qiskit Aer, Qiskit IBM Runtime
+- **Scientific Python:** NumPy, Matplotlib, Jupyter Notebook
 
 ---
 
 ## Getting Started
 
-### Prerequisites
-To run these notebooks locally, you will need Python 3.x and the following libraries:
-```Bash
-pip install qiskit qiskit-aer matplotlib pylatexenc
-```
-## How to Use
-Clone the repository:
-
-[https://github.com/davidgonzalezmolero7/quantum-computing-projects.git](https://github.com/davidgonzalezmolero7/quantum-computing-projects.git)
-
-
-## Navigate to the directory:
-
-```Bash
+```bash
+pip install qiskit qiskit-aer qiskit-ibm-runtime matplotlib pylatexenc
+git clone https://github.com/davidgonzalezmolero7/quantum-computing-projects.git
 cd quantum-computing-projects
 ```
 
+> **Note:** Running the `*-real.ipynb` notebooks requires an IBM Quantum account configured via `QiskitRuntimeService`.
 
-Launch the notebooks:
-Open the directory using Jupyter Notebook, JupyterLab, or VS Code to explore, modify, and run the .ipynb files locally.
+---
 
 ## About Me
-I am a 4th-year Physics undergraduate at the University of Alicante with a strong interest in the intersection of foundational physics and computer science. My academic focus is currently centered on Fault-Tolerant Quantum Computing (FTQC) and Quantum Error Correction.
 
-I am currently applying for the Master's Degree in Quantum Computing at UAM to transition into advanced quantum software engineering and R&D. To further my specialization, I am also supplementing my university studies with the "Hands-on Quantum Error Correction" course by Google Quantum AI.
+I am a Physics graduate (Universidad de Alicante, 2026) and currently an **M.Sc. in Quantum Computing** student at **Universidad Autónoma de Madrid (UAM)**, focused on quantum error correction, noise modeling, quantum algorithms, and optimization.
 
-Feel free to connect or reach out if you are interested in Quantum Error Correction or algorithm implementation.
+- **Portfolio:** [davidgonzalezmolero7.github.io](https://davidgonzalezmolero7.github.io)
+- **LinkedIn:** [linkedin.com/in/davidgonzalezmolero7](https://linkedin.com/in/davidgonzalezmolero7)
