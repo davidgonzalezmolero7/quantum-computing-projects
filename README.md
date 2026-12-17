@@ -60,4 +60,4 @@ cd quantum-computing-projects
 I am a Physics graduate (Universidad de Alicante, 2026) and currently an **M.Sc. in Quantum Computing** student at **Universidad Autónoma de Madrid (UAM)**, focused on quantum error correction, noise modeling, quantum algorithms, and optimization.
 
 - **Portfolio:** [davidgonzalezmolero7.github.io](https://davidgonzalezmolero7.github.io)
-- **LinkedIn:** [linkedin.com/in/davidgonzalezmolero7](https://linkedin.com/in/davidgonzalezmolero7)
+- **LinkedIn:** [linkedin.com/in/david-gonzález-molero](https://www.linkedin.com/in/david-gonz%C3%A1lez-molero)
